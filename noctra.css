@@ -1,0 +1,148 @@
+:root{
+  color-scheme:dark;--bg:#0c141b;--panel:#17232d;--panel2:#20303b;--line:#354956;
+  --text:#edf5f8;--muted:#9cabb7;--lime:#6de0ed;--purple:#6de0ed;--blue:#8ebeff;
+  --accent:#6de0ed;--warm:#f6b270;--edge:rgba(135,179,194,.19);
+}
+body{
+  background-color:#101820;background-image:var(--custom-scene,url("./noctra-desktop.jpg"));background-position:center 38%;
+  background-size:cover;background-attachment:fixed;background-repeat:no-repeat;
+  font-family:Tahoma,"Segoe UI",Arial,sans-serif;color:var(--text);font-size:14px;
+}
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(8,15,21,.74),rgba(8,15,21,.92) 58%,rgba(8,15,21,.96))}
+.shell{position:relative;z-index:1;direction:ltr;gap:0;min-height:100vh}
+.sidebar{
+  direction:rtl;width:196px;margin:0;top:0;height:100vh;padding:25px 14px 18px;
+  border:0;border-left:1px solid var(--edge);border-radius:0;background:rgba(13,22,29,.92);
+  box-shadow:8px 0 30px #03080c35;backdrop-filter:blur(20px);
+}
+.brand{gap:10px;padding:0 3px 35px;direction:ltr;justify-content:center}
+.brandmark,.profilemark,.avatar{
+  background:linear-gradient(145deg,#8af1f3,#39a9c5);color:#10232d;
+  box-shadow:0 0 22px #4cd8e62b;
+}
+.brandmark{width:42px;height:42px;border-radius:13px;border:1px solid #a4f5ff66}
+.brand strong{font:700 19px/1.1 "Segoe UI",Arial,sans-serif;letter-spacing:2.5px}
+.brand small{font:600 7px/1.2 "Segoe UI",Arial,sans-serif;letter-spacing:1.6px;color:#8aa3b0;margin-top:5px}
+.navlabel{color:#718796;font-size:10px;padding:0 10px 12px}
+.nav{color:#a7bac5;gap:11px;padding:12px 10px;border:1px solid transparent;border-radius:11px;margin:3px 0}
+.nav svg{width:19px;height:19px;color:#8da7b7}
+.nav:hover,.nav.active{color:#e6fdff;background:linear-gradient(90deg,#18333f,#234653);border-color:#5ac9da39}
+.nav.active{box-shadow:inset -3px 0 #6de0ed;font-weight:bold}.nav.active svg{color:var(--accent)}
+.sideprofile{background:#1b2b35;border-color:var(--edge);padding:10px;border-radius:14px;gap:9px}
+.profilemark{width:35px;height:35px;border-radius:11px;font:700 18px "Segoe UI",Arial,sans-serif}
+.sideprofile b{font-size:12px}.sideprofile small{color:#94aab6}
+.sideprofile .statusdot,.saveHint .statusdot{background:#70d6ad;box-shadow:0 0 8px #70d6ad55}
+main{direction:rtl;background:transparent;min-width:0}
+#content{padding:22px 2.4% 42px;max-width:1700px}
+.topbar{background:#13202ae8;border-color:var(--edge);height:63px}
+.crumb,.topdate{color:var(--muted)}
+.welcomeRow{
+  position:relative;overflow:hidden;isolation:isolate;direction:rtl;min-height:192px;
+  margin:0 0 16px;padding:22px 24px;align-items:flex-end;justify-content:space-between;gap:12px;
+  border:1px solid #718b995c;border-radius:22px;
+  background-image:linear-gradient(270deg,rgba(9,19,27,.95) 0%,rgba(9,19,27,.82) 31%,rgba(9,19,27,.18) 68%,rgba(9,19,27,.25) 100%),var(--custom-scene,url("./noctra-desktop.jpg"));
+  background-size:cover;background-position:center 44%;box-shadow:0 14px 36px #02080c42,inset 0 1px #bdefff1c;
+}
+.welcomeIdentity{direction:rtl;display:block;text-align:right}
+.welcomeIdentity>div{direction:rtl;text-align:right}
+.heroEyebrow{
+  display:inline-flex;align-items:center;gap:7px;padding:5px 9px;border-radius:20px;
+  background:#10232bcc;border:1px solid #79ccda55;color:#b9f4f9;font-size:10px;
+}
+.heroEyebrow i{width:6px;height:6px;border-radius:50%;background:#75e2ed;box-shadow:0 0 10px #63e3ef}
+.heroEyebrow span{font:600 9px "Segoe UI",Arial,sans-serif;letter-spacing:1.3px;direction:ltr}
+.welcomeIdentity h1{font-size:clamp(25px,3vw,42px);line-height:1.35;letter-spacing:-1.3px;margin:9px 0 4px;color:#f4fbff;text-shadow:0 2px 16px #07111d}
+.welcomeIdentity small{font-size:12px;color:#cfdee6;text-shadow:0 1px 5px #07111d}
+.welcomeRight{gap:7px;align-items:flex-end}
+.liveTile{background:#10202bd9;border:1px solid #7ba4b45c;border-radius:13px;padding:8px 12px;backdrop-filter:blur(12px)}
+.liveTile strong{font:600 27px/1.15 "Segoe UI",Tahoma,sans-serif;background:none;color:#b5f5ff;letter-spacing:1px}
+.liveTile small{font-size:10px;color:#b9cad3}
+.iconbtn{background:#152630e6;border:1px solid #7499a65c;color:#b8d5df;border-radius:11px;width:36px;height:36px}
+.iconbtn:hover,.square:hover{background:#263b47;color:#e3fbff}
+.glassDashboard{
+  direction:ltr;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(190px,.86fr);
+  grid-template-areas:"plan calendar time" "progress quick alarms" "note note alarms";gap:14px;align-items:stretch;
+}
+.glass,.card,dialog{
+  direction:rtl;background:linear-gradient(145deg,rgba(25,39,49,.97),rgba(16,26,34,.97));
+  border:1px solid var(--edge);border-radius:17px;padding:17px;
+  box-shadow:0 9px 25px #02070c3d,inset 0 1px #d5faff0b;backdrop-filter:blur(18px);min-width:0;
+}
+.glass{position:relative;overflow:hidden}
+.glass:before{content:"";position:absolute;top:0;right:17px;left:17px;height:1px;background:linear-gradient(90deg,transparent,#9bd9e34a,transparent);pointer-events:none}
+.glassHead{margin-bottom:13px;gap:5px}
+.glassHead h2{color:#edf6fa;font-size:clamp(15px,1.35vw,20px);gap:8px;letter-spacing:-.7px;font-weight:700}
+.glassHead h2 svg{
+  width:30px;height:30px;padding:6px;stroke-width:1.8;color:#80deea;
+  background:#26424d;border:1px solid #53889961;border-radius:9px;filter:none;
+}
+.dashProgress .glassHead h2 svg,.dashNote .glassHead h2 svg{color:#f5bd82;background:#42362c;border-color:#956a4561}
+.subtleBtn,.textbtn{color:#8edce9}.subtleBtn{font-size:11px}.subtleBtn:hover,.textbtn:hover{color:#e3fcff}
+.primary{background:linear-gradient(125deg,#87eaf1,#51c5dd);border:1px solid #b5f5ff66;color:#10232a;box-shadow:0 3px 14px #4cc7dc25}
+.primary:hover{background:#a2eff5}.secondary,.chip,.square{background:#20323d;border-color:#415865;color:var(--text)}
+.chip.active{background:#25434c;color:#b3f4fb;border-color:#70cbd6}
+.planEmpty{background:linear-gradient(145deg,#1d303b,#172630);border:1px dashed #42606d;color:#d4e5ed;min-height:112px}
+.planEmpty svg{color:#83dce7;filter:none;width:24px;height:24px}.planEmpty small{color:#9eafba}
+.quickTask{background:#101d26;border:1px solid #3c5260}.quickTask input{color:var(--text)}
+.miniAdd,.dialPlay{background:#254550;border:1px solid #65b9c9;color:#b4f1f8}
+.glass .task{border-color:#314652}.glass .tick{border-color:#7694a2}.glass .done .tick{background:#6de0ed;color:#10232a;border-color:#6de0ed}
+.taskmeta,.quietEmpty,.saveHint,.dialActions,.dialCenter small{color:var(--muted)}
+.glass .day.today,.day.today{background:#4cbcd0;color:#09252d;box-shadow:0 0 0 1px #9cebf4,0 0 14px #4ed4e54d}
+.glass .day.selected:not(.today),.day.selected{background:#294651}.glass .day.has:after{background:#f6b270}
+.glass .weekday{color:#98aeba}.glass .monthnav .square{color:#a4bfca}
+.clockTabs{border-color:#3a515e}.clockTabs button{color:#a0b7c3}.clockTabs button.chosen{color:#90eaf3;border-color:#72dce8}
+.dialTrack{stroke:#30434f}.dialFill{filter:drop-shadow(0 0 4px #63cadd44)}
+.dialCenter strong{color:#e3faff;font-family:"Segoe UI",Tahoma,sans-serif;font-weight:600;letter-spacing:-1px}
+.dial{width:min(100%,180px)}.dialCenter{gap:4px}.dialPlay{width:33px;height:33px}
+.barTrack{background:#30424d}.barRow{color:#c9dbe3}.percentRing{background:conic-gradient(#f6b270 var(--pct),#344753 0)}
+.percentRing div{background:#1c2a34}.quickGrid button{background:#20333e;border-color:#415765;color:#d4e9f1;min-height:39px}
+.quickGrid svg{color:#80deea}.quickGrid button:hover{background:#29434f}
+.alarmLine{border-color:#344b58}.switch{background:#415766}.switch.on{background:#329cb0}.switch.on:after{background:#cbfbff}
+.noteEditor textarea,input,select{background:#101c25;border-color:#3b5361;color:var(--text)}
+.noteEditor textarea::placeholder{color:#8198a6}.cardhead h2,.sectionhead h1{color:#edf6fa}
+.card .task{background:#1b2b35;border-color:#344a57}.card .tick{border-color:#7896a4}
+.catIcon,.statIcon,.ring{background:#25414c;color:#8ce4ee}.catIcon.purple,.statIcon.purple{background:#3a3447;color:#d8b2f3}
+.catIcon.blue,.statIcon.blue{background:#283c51;color:#a6cfff}
+dialog{color:var(--text);border-color:#516b79;box-shadow:0 20px 70px #0008}
+.installGuide h3{margin:15px 0 4px;color:#a8edf4;font-size:15px}.installGuide p{margin:0;color:var(--muted);line-height:1.9;font-size:13px}
+#installNow:not([hidden]){margin-top:16px}
+#installNow[hidden]{display:none!important}
+label{color:#b4c6cf}.close{color:#a0b8c5}.backupActions{gap:8px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #86eaf4;outline-offset:3px}
+#toast{background:#233b47;border-color:#527380;color:#e7faff}
+@media(min-width:1450px){.sidebar{width:216px}.glass{padding:20px}.welcomeRow{min-height:222px}.dial{width:min(100%,210px)}}
+@media(max-width:1100px){
+  .sidebar{width:166px;padding:20px 10px 14px}.brand{gap:7px}.brand strong{font-size:16px;letter-spacing:1.6px}
+  .glass{padding:13px}.glassDashboard{gap:10px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(165px,.86fr)}
+  .glassHead h2{gap:5px;font-size:15px}.glassHead h2 svg{width:25px;height:25px;padding:5px}.percentRing{display:none}
+}
+@media(max-width:900px){
+  .sidebar{width:145px}.brand{flex-direction:column;gap:7px}.glassDashboard{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"plan calendar" "time alarms" "progress quick" "note note"}
+  .percentRing{display:grid}.welcomeRow{min-height:165px}
+}
+@media(max-width:700px){
+  body{background-image:var(--custom-scene,url("./noctra-mobile.jpg"));background-position:center 26%}
+  body:before{background:linear-gradient(180deg,#0b141bd9,#0b141bed 48%,#0b141bf7)}
+  .shell{direction:rtl;display:block}.sidebar{
+    direction:rtl;position:fixed;top:auto;bottom:0;left:0;right:0;width:100%;height:auto;
+    padding:4px 5px max(5px,env(safe-area-inset-bottom));border:0;border-top:1px solid #536e7b77;
+    border-radius:15px 15px 0 0;background:#111e27f5;z-index:5;box-shadow:0 -8px 22px #07101960;
+  }
+  .sidebar .sideprofile,.sidebar .brand,.navlabel{display:none}
+  #navigation{display:flex;justify-content:space-around}.nav{border:0;margin:0;padding:7px 2px;gap:3px;font-size:9px;border-radius:10px;flex:1}
+  .nav.active{box-shadow:none}.nav svg{width:18px;height:18px}
+  main{padding-bottom:75px}#content{padding:12px 12px 24px}
+  .welcomeRow{
+    min-height:200px;padding:14px;align-items:flex-end;flex-wrap:wrap;gap:8px;border-radius:17px;margin-bottom:12px;
+    background-image:linear-gradient(0deg,#0b141df2 0%,#0b141d9c 45%,#0b141d22 100%),var(--custom-scene,url("./noctra-mobile.jpg"));
+    background-position:center 37%;
+  }
+  .welcomeIdentity h1{font-size:24px;margin:5px 0 2px}.welcomeIdentity small{display:block;font-size:10px}
+  .heroEyebrow{font-size:9px;padding:3px 7px}.welcomeRight{gap:4px}
+  .liveTile{padding:5px 7px;border-radius:9px}.liveTile strong{font-size:18px}.liveTile small{font-size:8px}
+  .welcomeRight .iconbtn{width:27px;height:27px}.welcomeRight .iconbtn svg{width:15px;height:15px}
+  .glassDashboard{grid-template-columns:1fr;grid-template-areas:"plan" "calendar" "time" "alarms" "progress" "quick" "note";gap:11px}
+  .glass,.card{padding:15px;border-radius:15px}.glassHead h2{font-size:17px}.glassHead h2 svg{width:28px;height:28px}
+  .glass .day{aspect-ratio:1.5}.dial{width:180px}.topbar{padding:0 12px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
