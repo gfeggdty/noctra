@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101820"><meta name="apple-mobile-web-app-capable" content="yes">
+  <title>NOCTRA | نوکترا</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="dashboard.css"><link rel="stylesheet" href="noctra.css">
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true"><defs>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+    <symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="bell" viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="timer" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M9 2h6m-3 0v4m6 2 2-2m-8 4v4"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z"/></symbol>
+    <symbol id="backup" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="note" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="m13 7 3-3a4 4 0 0 1 6 6l-4 4m-7 3-3 3a4 4 0 0 1-6-6l4-4m2 8 8-8"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="m8 4 12 8-12 8Z"/></symbol>
+    <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 3-8 8-8s8 3 8 8"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></symbol>
+  </defs></svg>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brandmark"><svg viewBox="0 0 40 40"><path d="M9 29V11l22 18V11" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><strong>NOCTRA</strong><small> PERSONAL SPACE </small></div></div>
+      <div class="navlabel">فضای کاری</div>
+      <nav id="navigation" aria-label="بخش‌های برنامه">
+        <button data-view="home" class="nav active"><svg><use href="#grid"/></svg><span>نمای کلی</span></button>
+        <button data-view="tasks" class="nav"><svg><use href="#check"/></svg><span>کارها</span></button>
+        <button data-view="calendar" class="nav"><svg><use href="#cal"/></svg><span>تقویم</span></button>
+        <button data-view="tools" class="nav"><svg><use href="#timer"/></svg><span>ابزار زمان</span></button>
+        <button data-view="alarms" class="nav"><svg><use href="#bell"/></svg><span>یادآورها</span></button>
+        <button data-view="notes" class="nav"><svg><use href="#note"/></svg><span>یادداشت</span></button>
+      </nav>
+      <button class="sideprofile" data-profile><span class="profilemark">N</span><span><b id="sidebarName">فضای شخصی</b><small><i class="statusdot"></i> ذخیره محلی</small></span></button>
+    </aside>
+    <main>
+      <header class="topbar"><div class="crumb"><span>فضای کاری</span><svg><use href="#left"/></svg><b id="crumb">نمای کلی</b></div><div class="topactions"><button id="backup" class="iconbtn" title="پشتیبان و انتقال" aria-label="پشتیبان و انتقال"><svg><use href="#backup"/></svg></button><button id="notify" class="iconbtn" title="فعال‌سازی اعلان‌ها" aria-label="فعال‌سازی اعلان‌ها"><svg><use href="#bell"/></svg></button><span class="topdate" id="topdate"></span></div></header>
+      <div id="content"></div>
+    </main>
+  </div>
+  <dialog id="editor"><form id="taskform"><div class="dialoghead"><h2 id="dialogtitle">کار جدید</h2><button type="button" class="close" id="close" aria-label="بستن">×</button></div>
+    <label>عنوان<input id="tasktitle" required maxlength="100" placeholder="مثلاً مرور درس ریاضی"></label>
+    <label>دسته‌بندی<select id="category"><option>درس</option><option>شخصی</option><option>سلامتی</option><option>سایر</option></select></label>
+    <label>تاریخ شمسی<input id="taskdate" required inputmode="numeric" placeholder="۱۴۰۵/۰۱/۰۱"><small>سال / ماه / روز</small></label>
+    <label>ساعت<input id="tasktime" type="time"></label>
+    <label class="inline"><input id="reminder" type="checkbox"> یادآوری در ساعت تعیین‌شده</label>
+    <button class="primary" type="submit">ذخیره کار</button><p class="error" id="formerror" role="alert"></p>
+  </form></dialog>
+  <dialog id="backupDialog"><div class="dialoghead"><h2>پشتیبان و انتقال</h2><button class="close" id="backupClose" aria-label="بستن">×</button></div>
+    <p class="sub">برای انتقال برنامه‌ها به دستگاه دیگر، فایل پشتیبان را دریافت و در نوکترا وارد کن.</p>
+    <div class="backupActions"><button id="export" class="primary">دریافت پشتیبان</button><button id="import" class="secondary">وارد کردن پشتیبان</button></div>
+    <input id="importFile" type="file" accept=".json,application/json" hidden>
+  </dialog>
+  <dialog id="profileDialog"><form id="profileForm"><div class="dialoghead"><h2>پروفایل محلی</h2><button type="button" class="close" id="profileClose">×</button></div>
+    <label>نام نمایشی<input id="profileName" maxlength="40" placeholder="نام تو"></label>
+    <label>پس‌زمینه دلخواه<input id="sceneFile" type="file" accept="image/*"><small>تصویر فقط روی همین دستگاه ذخیره می‌شود.</small></label>
+    <button class="secondary" type="button" id="resetScene">بازگشت به پس‌زمینه اصلی</button>
+    <button class="primary" type="submit">ذخیره</button></form></dialog>
+  <dialog id="installDialog"><div class="dialoghead"><h2>نوکترا روی گوشی</h2><button class="close" id="installClose" aria-label="بستن">×</button></div>
+    <p class="sub" id="installStatus"></p>
+    <div class="installGuide"><h3>اندروید</h3><p>نشانی HTTPS نوکترا را در Chrome باز کن. از منوی مرورگر «Install app» یا «Add to Home screen» را بزن.</p>
+    <h3>آیفون</h3><p>نشانی HTTPS نوکترا را در Safari باز کن. از Share گزینه «Add to Home Screen» را انتخاب کن.</p></div>
+    <button class="primary" id="installNow" hidden>نصب نوکترا</button>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="dashboard.js"></script><script src="app.js"></script>
+</body></html>
